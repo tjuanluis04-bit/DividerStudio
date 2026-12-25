@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Divider Studio</title><link rel="stylesheet" href="css/main.css"></head><body>
+<main>
+<section id="inicio"><h1>Divider Studio</h1><button class="primary" id="new">Crear divisor</button><button id="random">Generar al azar</button><h2>Recientes</h2><div id="recent"></div><h2>Favoritos</h2><div id="favorites"></div><h2>Plantillas destacadas</h2><div id="featured"></div></section>
+<section id="editor" hidden>
+<input id="name" aria-label="Nombre del proyecto"><small id="status" role="status"></small>
+<div id="preview"><div id="stage"></div><div class="row"><button id="undo">Deshacer</button><button id="redo">Rehacer</button><button id="go-export">Exportar</button></div></div>
+<p id="editing"></p>
+<details name="tool"><summary>Generar</summary><div id="generate"></div></details>
+<details name="tool"><summary>Capas</summary><div id="layers"></div></details>
+<details name="tool" open><summary>Forma</summary><div id="shapes" aria-label="Formas"></div>
+<div id="params"></div></details>
+<details name="tool"><summary>Extremos</summary><div id="ends"></div></details>
+<details name="tool"><summary>Medidas</summary>
+<label>Orientación<select id="orientation"><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></label>
+<label>Longitud (px)<input type="range" data-k="length" min="10" max="4000"><input type="number" data-k="length"></label>
+<label>Grosor (px)<input type="range" data-k="thickness" min="2" max="500"><input type="number" data-k="thickness"></label>
+</details>
+<details name="tool"><summary>Color y relleno</summary><div id="paint"></div></details>
+<details name="tool"><summary>Patrones</summary><div id="patterns"></div></details>
+<details name="tool"><summary>Borde</summary><div id="border"></div></details>
+<details name="tool"><summary>Exportar</summary><div id="export"></div></details>
+</section>
+<section id="biblioteca" hidden><h1>Biblioteca</h1><div id="libbar"></div><datalist id="collections"></datalist><div id="all"></div></section>
+<section id="ajustes" hidden><h1>Ajustes</h1><label>Tema<select id="theme"><option value="dark">Oscuro</option><option value="light">Claro</option></select></label><h2>Copias de seguridad</h2><div id="backup"></div></section>
+</main>
+<nav><button data-go="inicio">Inicio</button><button data-go="editor">Crear</button><button data-go="biblioteca">Biblioteca</button><button data-go="ajustes">Ajustes</button></nav>
+<script src="js/storage/database.js"></script><script src="js/core/state.js"></script><script src="js/tools/shapes.js"></script><script src="js/tools/endpoints.js"></script><script src="js/tools/paint.js"></script><script src="js/tools/borders.js"></script><script src="js/tools/patterns.js"></script><script src="js/editor/layers.js"></script><script src="js/core/renderer.js"></script><script src="js/ui/properties.js"></script><script src="js/core/history.js"></script><script src="js/generators/random.js"></script><script src="js/generators/panel.js"></script><script src="js/library/templates.js"></script><script src="js/library/library.js"></script><script src="js/export/export.js"></script><script src="js/app.js"></script>
+</body></html>

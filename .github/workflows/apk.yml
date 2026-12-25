@@ -1,0 +1,24 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: |
+          npm init -y
+          npm i @capacitor/core@7 @capacitor/android@7 @capacitor/filesystem@7 @capacitor/share@7 @capacitor/app@7
+          npm i -D @capacitor/cli@7
+          npx cap add android
+          cp -r android-res/. android/app/src/main/res/
+          printf '\nandroid { defaultConfig { versionCode %s; versionName "1.0.%s" } }\n' ${{ github.run_number }} ${{ github.run_number }} >> android/app/build.gradle
+          printf '\nandroid { signingConfigs { debug { storeFile file("../../debug.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" } } }\n' >> android/app/build.gradle
+      - run: cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: divider-studio-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
